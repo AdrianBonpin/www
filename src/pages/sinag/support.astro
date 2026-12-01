@@ -1,0 +1,182 @@
+---
+import Legal from "../../layouts/legal.astro"
+import LegalSection from "../../components/legal-section.astro"
+import { siteConfig } from "../../data/site-config"
+---
+
+<Legal
+    title={`Sinag Support — ${siteConfig.name}`}
+    description="Support for the Sinag Bible app: real contact details, what to include in a bug report, and answers about offline reading, local data, purchases, translations, and the on-device assistant."
+    heading="Support"
+    intro="Sinag is built and supported by one person. If something is broken or unclear, email — you will get a real answer, not a ticket number."
+    meta={[`Contact: ${siteConfig.email}`, "Usually answered within 24 hours"]}
+    current="support"
+>
+    <div class="rounded-2xl border border-text/10 bg-text/[0.03] p-6 md:p-8">
+        <h2 class="text-xl md:text-2xl font-bold">Contact</h2>
+        <p class="mt-3 leading-relaxed text-text/80">
+            Email{" "}
+            <a
+                href={`mailto:${siteConfig.email}`}
+                class="underline underline-offset-4 decoration-text/40 hover:decoration-text transition-colors"
+            >
+                {siteConfig.email}
+            </a>
+            {" "}— it reaches Adrian Bonpin, the developer, directly. There is no
+            support portal and no chat widget to fight with.
+        </p>
+        <a
+            href={`mailto:${siteConfig.email}`}
+            class="mt-5 inline-flex items-center gap-2 px-5 py-3 bg-primary/90 backdrop-blur-sm text-white rounded-xl font-semibold hover:bg-secondary transition-all duration-300"
+        >
+            Email {siteConfig.email}
+        </a>
+    </div>
+
+    <LegalSection id="bug-report" title="What to include in a bug report">
+        <p>
+            The faster I can reproduce a problem, the faster it gets fixed. A useful
+            report usually contains:
+        </p>
+        <ul>
+            <li>
+                <strong>What happened</strong> — what you expected, what the app did
+                instead, and the steps that led there.
+            </li>
+            <li>
+                <strong>Where in the app</strong> — the screen, and the book, chapter, and
+                verse if the problem is in the text.
+            </li>
+            <li>
+                <strong>Which translation</strong> — King James Version or World English
+                Bible.
+            </li>
+            <li>
+                <strong>Your device and iOS version</strong> — for example, "iPhone 14,
+                iOS 18.3".
+            </li>
+            <li>
+                <strong>The app version</strong> — shown in Sinag's Settings and on the
+                App Store listing.
+            </li>
+            <li>
+                <strong>A screenshot or screen recording</strong>, if the problem is
+                visual. Please don't send anything you would rather keep private; a
+                screenshot of the reading screen is all I usually need.
+            </li>
+            <li>
+                <strong>For assistant problems</strong> — the exact message the app showed
+                (for example "not available on this device", "model not ready", or "AI
+                disabled"), and whether the model download had finished.
+            </li>
+        </ul>
+        <p>
+            Sending your email address is voluntary and only used to reply. There is no
+            account to look up on my side, because Sinag does not have accounts.
+        </p>
+    </LegalSection>
+
+    <LegalSection id="faq" title="Frequently asked questions">
+        <h3>Does Sinag work offline? Do I need an account?</h3>
+        <p>
+            Yes, Sinag works fully offline, and there is no account of any kind — no
+            sign-up, no email, no password, no profile. Install it and read. Reading,
+            search, highlights, streaks, verse cards, and the assistant all run on the
+            device itself.
+        </p>
+
+        <h3>Where does my reading data live?</h3>
+        <p>
+            On your iPhone, inside the app's own storage: where you were reading, your
+            chosen translation, highlights, streak, and settings. Nothing is uploaded and
+            there is no sync service. If your device is backed up with iCloud or a
+            computer, the app's data is part of that backup, which Apple handles under
+            Apple's privacy policy. Without a backup, deleting the app deletes the data.
+        </p>
+
+        <h3>
+            I reinstalled the app, or I'm on a new device. How do I get Pro back?
+        </h3>
+        <p>
+            Use <strong>Restore Purchases</strong> — it's on the paywall and in Settings.
+            The purchase belongs to your Apple Account, so restoring works on any device
+            signed in with the same account, and it is free to do as often as you like.
+            If nothing restores, check that you are signed in with the Apple Account that
+            bought it, then email me with the approximate date of purchase.
+        </p>
+
+        <h3>Can I get a refund?</h3>
+        <p>
+            Refunds are handled by Apple, not by me — I cannot issue, approve, or reverse
+            one, and I never see your payment details. Request a refund at{" "}
+            <a
+                href="https://reportaproblem.apple.com"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                reportaproblem.apple.com
+            </a>
+            , or through Apple Support. Restoring a purchase is a separate thing and does
+            not refund anything.
+        </p>
+
+        <h3>How do I delete my data?</h3>
+        <p>
+            Open Sinag's Settings and choose <strong>Clear All Data</strong>, then confirm.
+            That removes the reading data the app stored — reading position, highlights,
+            streak, and settings. Deleting the app from your iPhone removes everything,
+            including a downloaded AI model. Neither action cancels or refunds a purchase;
+            Apple keeps that record so Restore Purchases keeps working.
+        </p>
+
+        <h3>Which Bible translations ship with the app?</h3>
+        <p>
+            Two, both bundled and both public domain: the <strong>King James Version</strong>{" "}
+            and the <strong>World English Bible</strong>. No translation is downloaded, and
+            licensed translations are not used.
+        </p>
+
+        <h3>Does the assistant need the network?</h3>
+        <p>
+            No. Answers are generated on your device, and the app never sends your
+            question or your reading to a server. The only network request involved is the
+            optional, one-time download of the on-device model on devices that use the
+            downloaded-model tier — it starts only when you tap it, and after that the
+            assistant works offline. Devices using Apple's built-in model need no download
+            at all. Scripture itself is never fetched from the network.
+        </p>
+
+        <h3>Which devices does the assistant work on?</h3>
+        <p>
+            The app itself runs on iOS 18 or later, from iPhone XS and iPhone XR onward.
+            The assistant depends on what the device can actually do, checked at runtime:
+        </p>
+        <ul>
+            <li>
+                <strong>Apple Intelligence devices</strong> (iPhone 15 Pro and newer, on
+                iOS 26 or later) use Apple's built-in on-device model and need no download.
+            </li>
+            <li>
+                <strong>Other capable devices</strong> use the downloaded model, where the
+                device's available memory fits it.
+            </li>
+            <li>
+                <strong>Devices that can't run either</strong> show a plain "not available
+                on this device" explanation and are not offered the purchase.
+            </li>
+        </ul>
+        <p>
+            This is a runtime check rather than a fixed list of models, so an older device
+            is never assumed to work — or assumed not to.
+        </p>
+    </LegalSection>
+
+    <LegalSection id="privacy" title="Privacy">
+        <p>
+            Sinag has no accounts, no analytics, no tracking, and no ads, and nothing is
+            transmitted to a server apart from the optional model download. The full
+            detail, including Apple's role in purchases, is in the{" "}
+            <a href="/sinag/privacy">privacy policy</a>.
+        </p>
+    </LegalSection>
+</Legal>

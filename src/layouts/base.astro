@@ -17,6 +17,8 @@ interface Props {
     type?: string
     author?: string
     publishedTime?: string
+    /* Set false on pages that must not load the site's analytics script or consent banner. */
+    analytics?: boolean
 }
 
 const {
@@ -28,6 +30,7 @@ const {
     type = "website",
     author = "Adrian Bonpin",
     publishedTime,
+    analytics = true,
 } = Astro.props
 
 const siteName = "Adrian Bonpin"
@@ -307,18 +310,23 @@ const breadcrumbItems = (() => {
         )}
 
         <!-- Analytics -->
-        <script is:inline
-            src='https://stat.ranio.xyz/api/script.js'
-            data-site-id='4'
-            defer
-        ></script>
+        {
+            analytics && (
+                <script
+                    is:inline
+                    src='https://stat.ranio.xyz/api/script.js'
+                    data-site-id='4'
+                    defer
+                />
+            )
+        }
     </head>
     <body
         class='w-dvw h-dvh overflow-y-auto overscroll-none relative bg-background text-text flex flex-col'
     >
         <Navbar />
         <slot />
-        <Analytics />
+        {analytics && <Analytics />}
         <footer class='w-full flex justify-center px-4 py-10'>
             <div
                 class='w-full max-w-7xl flex flex-col md:flex-row justify-between items-center'
