@@ -68,6 +68,26 @@ describe("Sinag legal redirects", () => {
         expect(existsSync(resolve(ROOT, "src/pages/sinag/support.astro"))).toBe(false)
     })
 
+    /**
+     * `_redirects` is only consulted by hosts that serve the file directly. On a
+     * deployment where a Worker answers the request it is ignored, so Astro also
+     * emits a stub at each old path. These assertions pin the second mechanism.
+     */
+    it("emits a redirect stub for each old path", () => {
+        for (const [from, to] of [
+            ["sinag", `${NEW_HOME}/sinag/`],
+            ["sinag/privacy", `${NEW_HOME}/sinag/privacy/`],
+            ["sinag/support", `${NEW_HOME}/sinag/support/`],
+        ] as const) {
+            const stub = resolve(ROOT, "dist", from, "index.html")
+            expect(existsSync(stub), `no stub for /${from}`).toBe(true)
+            const html = readFileSync(stub, "utf-8")
+            expect(html).toContain(`http-equiv="refresh" content="0;url=${to}"`)
+            expect(html).toContain(`<link rel="canonical" href="${to}">`)
+            expect(html).toContain('name="robots" content="noindex"')
+        }
+    })
+
     it("drops the moved URLs from this site's sitemap", () => {
         const xml = readFileSync(SITEMAP, "utf-8")
         expect(xml).not.toContain("adrianbonpin.com/sinag")
