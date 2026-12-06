@@ -1,0 +1,10 @@
+# Sinag's legal pages moved to the dedicated app-legal site on 2026-12-06.
+# Both the trailing-slash and bare forms are listed so an older build of the
+# app, an already-approved App Store listing, or a bookmark still lands on the
+# document rather than a 404.
+/sinag                https://apps.ranio.xyz/sinag/          301
+/sinag/               https://apps.ranio.xyz/sinag/          301
+/sinag/privacy        https://apps.ranio.xyz/sinag/privacy/  301
+/sinag/privacy/       https://apps.ranio.xyz/sinag/privacy/  301
+/sinag/support        https://apps.ranio.xyz/sinag/support/  301
+/sinag/support/       https://apps.ranio.xyz/sinag/support/  301
